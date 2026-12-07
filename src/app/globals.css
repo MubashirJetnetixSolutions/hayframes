@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --hf-bg: #f6f3f6;
+  --hf-surface: rgba(255, 255, 255, 0.9);
+  --hf-surface-solid: #ffffff;
+  --hf-surface-muted: #f3f3f6;
+  --hf-border: rgba(255, 255, 255, 0.85);
+  --hf-text: #141417;
+  --hf-text-muted: #8b8b95;
+  --hf-ink: #111114;
+  --hf-ink-text: #ffffff;
+  --hf-lavender: #c5c8ff;
+  --hf-lavender-deep: #9b9ef4;
+  --hf-pink: #ffc7dc;
+  --hf-pink-deep: #ee9cb8;
+}
+
+.dark {
+  --hf-bg: #0c0c10;
+  --hf-surface: rgba(24, 24, 31, 0.88);
+  --hf-surface-solid: #18181f;
+  --hf-surface-muted: #22222c;
+  --hf-border: rgba(255, 255, 255, 0.08);
+  --hf-text: #f4f4f7;
+  --hf-text-muted: #9393a3;
+  --hf-ink: #ffffff;
+  --hf-ink-text: #111114;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--hf-bg);
+  color: var(--hf-text);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Soft pastel atmospheric canvas matching the Hey Frames reference aesthetic */
+.hf-canvas {
+  background-color: #f6f3f6;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(214, 212, 255, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 92% 10%, rgba(255, 214, 229, 0.62) 0%, transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(219, 220, 255, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(255, 218, 209, 0.55) 0%, transparent 44%);
+}
+
+.dark .hf-canvas {
+  background-color: #0c0c10;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(102, 105, 214, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 92% 10%, rgba(214, 102, 148, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(92, 95, 200, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(196, 108, 128, 0.12) 0%, transparent 44%);
+}
+
+/* Glass-matte card surface */
+.hf-card {
+  background: var(--hf-surface);
+  border: 1px solid var(--hf-border);
+  box-shadow: 0 10px 35px rgba(17, 17, 24, 0.035);
+  backdrop-filter: blur(20px);
+}
+
+.dark .hf-card {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Primary coral-red pill button & active tab (#DE4342) */
+.hf-pill-active {
+  background: #de4342;
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(222, 67, 66, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hf-pill-active:hover {
+  background: #c93837;
+}
+
+.dark .hf-pill-active {
+  background: #de4342;
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(222, 67, 66, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dark .hf-pill-active:hover {
+  background: #c93837;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 139, 149, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 139, 149, 0.45);
+}
